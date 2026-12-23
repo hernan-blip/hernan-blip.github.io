@@ -1,2 +1,3 @@
-# biopacklabs-public
+# BioPackLabs
+
 Sitio web público de BioPackLabs
