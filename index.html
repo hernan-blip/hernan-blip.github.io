@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioPackLab | San Diego FDA, ISO &amp; NSF Consulting, Production Lines &amp; US CDMO Sourcing</title>
+  <meta name="description" content="San Diego, California consulting for OTC drugs, dietary supplements, and cosmetics: FDA, ISO, and NSF readiness, formulation, QMS/SOPs, tableting, capsule filling, bottle and blister packaging lines, scale-up, IQ/OQ/PQ validations, and US CDMO sourcing." />
+
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <style>
+    /* Deep obsidian (#07080a) scientific grid & orbital silver/teal glow */
+    .lab-backdrop {
+      background-color: #07080a;
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(20, 184, 166, 0.11), transparent 44%),
+        radial-gradient(circle at 16% 36%, rgba(226, 232, 240, 0.06), transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Full-document continuous animated background blueprint & conveyor rail layer */
+    #bg-line-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.16;
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.52) 22%,
+        rgba(0, 0, 0, 0.88) 48%,
+        rgba(0, 0, 0, 0.45) 76%,
+        rgba(0, 0, 0, 0.72) 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.52) 22%,
+        rgba(0, 0, 0, 0.88) 48%,
+        rgba(0, 0, 0, 0.45) 76%,
+        rgba(0, 0, 0, 0.72) 100%
+      );
+    }
+
+    @media (max-width: 767px) {
+      #bg-line-layer {
+        opacity: 0.09;
+      }
+    }
+
+    #bg-line-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle HUD scroll-rail indicator along the left edge */
+    #bg-rail-progress {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      bottom: 0;
+      width: 3px;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    #bg-rail-fill {
+      width: 100%;
+      height: var(--scroll-pct, 0%);
+      background: linear-gradient(180deg, #e2e8f0 0%, #14b8a6 100%);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.55);
+      transition: height 0.08s linear;
+    }
+
+    .panel-card {
+      background: linear-gradient(180deg, rgba(16, 20, 27, 0.95) 0%, rgba(7, 8, 10, 0.985) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.19);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .panel-card:hover {
+      border-color: rgba(226, 232, 240, 0.38);
+    }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-fade {
+      animation: tabFade 0.24s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bg-rail-fill {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-teal-400/25 selection:text-teal-200 lab-backdrop overflow-x-hidden">
+
+  <!-- Full-page continuous animated production-line blueprint & conveyor rail canvas -->
+  <div id="bg-line-layer" aria-hidden="true">
+    <canvas id="bg-line-canvas"></canvas>
+  </div>
+  <div id="bg-rail-progress" aria-hidden="true">
+    <div id="bg-rail-fill"></div>
+  </div>
+
+  <!-- Foreground content wrapper above background machinery layer -->
+  <div class="relative z-10">
+
+    <!-- =========================================================
+         STICKY NAVIGATION BAR
+         ========================================================= -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-obsidian/90 border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <!-- BioPackLab Orbital SVG Monogram -->
+          <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrOrbit" x1="4" y1="8" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#94a3b8" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.88" />
+              </linearGradient>
+              <linearGradient id="hdrMetal" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="32" cy="32" rx="28" ry="10" transform="rotate(-26 32 32)" stroke="url(#hdrOrbit)" stroke-width="1.6" />
+            <ellipse cx="32" cy="32" rx="28" ry="10" transform="rotate(32 32 32)" stroke="url(#hdrOrbit)" stroke-width="1.4" opacity="0.78" />
+            <path d="M21 15H36.8C42.3 15 46 18.2 46 23.1C46 26.6 43.8 29.2 40.5 30.3C44.7 31.4 47.4 34.4 47.4 39.1C47.4 44.8 43 49 36.2 49H21V42.4H35.3C38.5 42.4 40.4 40.7 40.4 38.2C40.4 35.6 38.4 34 34.8 34H21V28.3H34.5C37.5 28.3 39.3 26.8 39.3 24.3C39.3 21.9 37.5 20.6 34.4 20.6H21V15Z" fill="url(#hdrMetal)" />
+            <rect x="21" y="15" width="6.5" height="34" rx="1.5" fill="#f8fafc" />
+            <circle cx="53" cy="19" r="2.6" fill="#2dd4bf" />
+          </svg>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="text-lg sm:text-xl font-bold tracking-tight text-white">BioPackLab</span>
+              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded bg-slate-800 text-slate-200 border border-slate-600/70">
+                San Diego, CA
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 tracking-wide">US Domestic GxP, Lines &amp; Scale-Up</p>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Primary navigation">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#lines" class="hover:text-white transition-colors">Production Lines</a>
+          <a href="#scaleup" class="hover:text-white transition-colors">Scale-Up</a>
+          <a href="#cdmo" class="hover:text-white transition-colors">CDMO</a>
+          <a href="#consultation" class="hover:text-white transition-colors">Consultation</a>
+          <a href="#linkedin" class="hover:text-white transition-colors">LinkedIn Post</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#consultation" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-obsidian hover:bg-slate-200 transition-all">
+            Free Initial Consult
+          </a>
+          <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl border border-slate-700/80 text-slate-200 hover:bg-slate-800/70" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-800 bg-surface/95 px-4 py-4 space-y-2">
+        <a href="#services" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">Services</a>
+        <a href="#lines" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">Production Lines</a>
+        <a href="#scaleup" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">Scale-Up</a>
+        <a href="#cdmo" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">CDMO</a>
+        <a href="#consultation" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">Consultation</a>
+        <a href="#linkedin" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">LinkedIn Post</a>
+        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:bg-slate-800/70">Contact</a>
+        <a href="#consultation" class="block text-center mt-2 px-4 py-3 rounded-xl text-sm font-semibold bg-white text-obsidian">Free Initial Consult</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- =========================================================
+           HERO SECTION
+           ========================================================= -->
+      <section class="relative py-16 sm:py-24 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-panel/90 border border-slate-700/80 text-xs text-slate-200">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              <span>San Diego, California · United States Domestic Operations</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.09]">
+              OTC, dietary supplement &amp; cosmetic <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-teal-300">compliance, lines</span> &amp; US CDMO sourcing.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            <div class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Quick challenge selector">
+              <button type="button" data-quick-challenge="regulatory" class="quick-challenge-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide bg-panel/95 border border-teal-500/40 text-teal-200 hover:border-teal-300 transition-colors">
+                FDA · ISO · NSF Audit
+              </button>
+              <button type="button" data-quick-challenge="scaleup" class="quick-challenge-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide bg-panel/95 border border-slate-700 text-slate-200 hover:border-slate-400 transition-colors">
+                Scale-Up &amp; IQ/OQ/PQ
+              </button>
+              <button type="button" data-quick-challenge="lines" class="quick-challenge-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide bg-panel/95 border border-slate-700 text-slate-200 hover:border-slate-400 transition-colors">
+                Tableting / Capsules / Lines
+              </button>
+              <button type="button" data-quick-challenge="cdmo" class="quick-challenge-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide bg-panel/95 border border-slate-700 text-slate-200 hover:border-slate-400 transition-colors">
+                US CDMO Sourcing
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#consultation" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-teal-400 text-obsidian hover:bg-teal-300 transition-all shadow-orbital">
+                Book Complimentary Initial Consultation
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-panel/95 border border-slate-700 text-slate-100 hover:border-slate-400 transition-colors">
+                Send Direct Message
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Emblem Card -->
+          <div class="lg:col-span-5">
+            <div class="panel-card rounded-3xl p-7 sm:p-8 shadow-orbital space-y-6">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                  <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <ellipse cx="32" cy="32" rx="28" ry="10" transform="rotate(-26 32 32)" stroke="#e2e8f0" stroke-opacity="0.72" stroke-width="1.5" />
+                    <ellipse cx="32" cy="32" rx="28" ry="10" transform="rotate(32 32 32)" stroke="#94a3b8" stroke-opacity="0.65" stroke-width="1.5" />
+                    <path d="M21 15H36.8C42.3 15 46 18.2 46 23.1C46 26.6 43.8 29.2 40.5 30.3C44.7 31.4 47.4 34.4 47.4 39.1C47.4 44.8 43 49 36.2 49H21V42.4H35.3C38.5 42.4 40.4 40.7 40.4 38.2C40.4 35.6 38.4 34 34.8 34H21V28.3H34.5C37.5 28.3 39.3 26.8 39.3 24.3C39.3 21.9 37.5 20.6 34.4 20.6H21V15Z" fill="#f8fafc" />
+                    <circle cx="53" cy="19" r="2.6" fill="#2dd4bf" />
+                  </svg>
+                  <div>
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Operating Mandate</p>
+                    <h2 class="text-lg font-bold text-white">San Diego &amp; US Retail</h2>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-200 border border-slate-600/70">
+                  US Domestic
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="rounded-2xl bg-obsidian/90 border border-slate-800 p-4">
+                  <div class="text-2xl font-extrabold text-white">Scale-Up</div>
+                  <div class="text-xs text-slate-400 mt-1">Tech transfer, SOPs, PM &amp; solid-dose throughput</div>
+                </div>
+                <div class="rounded-2xl bg-obsidian/90 border border-slate-800 p-4">
+                  <div class="text-2xl font-extrabold text-teal-300">IQ/OQ/PQ</div>
+                  <div class="text-xs text-slate-400 mt-1">Line qualification, cleaning checks &amp; US audits</div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-900/90 border border-slate-700/80 p-4 text-xs text-slate-200 leading-relaxed">
+                <strong class="text-white">Complimentary Initial Consultation:</strong> We evaluate your compliance gaps, line bottlenecks, or US CDMO requirements in San Diego or remotely and map a practical fix.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           INTERACTIVE SERVICES & SECTOR MATRIX (#services)
+           ========================================================= -->
+      <section id="services" class="py-16 sm:py-24 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div class="max-w-3xl space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-widest text-teal-300">Services &amp; Compliance</p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+              Integrated regulatory, formulation &amp; manufacturing capabilities
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Select a discipline to review scope, deliverables, and US audit readiness focus.
+            </p>
+          </div>
+
+          <div role="tablist" aria-label="BioPackLab Core Services" class="flex flex-wrap gap-2.5">
+            <button type="button" role="tab" data-tab="regulatory" aria-selected="true" class="service-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-obsidian">
+              Regulatory &amp; Certifications
+            </button>
+            <button type="button" role="tab" data-tab="formulation" aria-selected="false" class="service-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Formulation &amp; QMS
+            </button>
+            <button type="button" role="tab" data-tab="scaleup" aria-selected="false" class="service-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Scale-Up &amp; Operations
+            </button>
+            <button type="button" role="tab" data-tab="cdmo" aria-selected="false" class="service-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Contract Manufacturing / CDMO
+            </button>
+          </div>
+
+          <div id="service-tabpanel" role="tabpanel" class="panel-card rounded-2xl p-6 sm:p-8 tab-fade"></div>
+
+          <!-- Audit & Validation Deliverables Strip -->
+          <div class="panel-card rounded-2xl p-5 sm:p-6 border border-slate-700/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-teal-300">Audit &amp; Validation Deliverables</p>
+                <h3 class="text-base sm:text-lg font-bold text-white">Inspection-ready documentation packages</h3>
+              </div>
+              <span class="text-xs text-slate-400">21 CFR 210/211 · 21 CFR 111 · ISO 22716</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs sm:text-sm">
+              <div class="rounded-xl bg-obsidian/95 border border-slate-800 p-4">
+                <div class="font-semibold text-white">IQ/OQ/PQ Protocols</div>
+                <p class="text-slate-400 mt-1">Installation, operational, and performance qualification packets with traceability matrices.</p>
+              </div>
+              <div class="rounded-xl bg-obsidian/95 border border-slate-800 p-4">
+                <div class="font-semibold text-white">Master Batch Records</div>
+                <p class="text-slate-400 mt-1">Controlled MBRs, IPC checkpoints, yield tolerances, and line-clearance sign-offs.</p>
+              </div>
+              <div class="rounded-xl bg-obsidian/95 border border-slate-800 p-4">
+                <div class="font-semibold text-white">CAPA Matrices</div>
+                <p class="text-slate-400 mt-1">Root-cause investigation templates, effectiveness checks, and FDA response tracking.</p>
+              </div>
+              <div class="rounded-xl bg-obsidian/95 border border-slate-800 p-4">
+                <div class="font-semibold text-white">Tech Transfer Checklists</div>
+                <p class="text-slate-400 mt-1">CPP/CQA handoff logs, tooling readiness reviews, and US CDMO release gates.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Sector Comparison Matrix</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
+                Frameworks, validation scope &amp; US CDMO readiness by category
+              </h3>
+            </div>
+
+            <div class="panel-card rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-800 bg-obsidian/90 text-xs uppercase tracking-wider text-slate-400">
+                      <th class="py-4 px-5 font-semibold">Sector</th>
+                      <th class="py-4 px-5 font-semibold">Regulatory Frameworks</th>
+                      <th class="py-4 px-5 font-semibold">Validation &amp; Ops Scope</th>
+                      <th class="py-4 px-5 font-semibold">US CDMO Readiness</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/80 text-slate-200">
+                    <tr class="hover:bg-slate-900/50">
+                      <td class="py-4 px-5 font-semibold text-white">OTC</td>
+                      <td class="py-4 px-5">FDA Monographs, 21 CFR 210/211 CGMP, ISO 9001</td>
+                      <td class="py-4 px-5">IQ/OQ/PQ, process &amp; cleaning validation, stability, batch records</td>
+                      <td class="py-4 px-5">Active FDA drug establishment registration &amp; inspection history</td>
+                    </tr>
+                    <tr class="hover:bg-slate-900/50">
+                      <td class="py-4 px-5 font-semibold text-white">Dietary Supplements</td>
+                      <td class="py-4 px-5">21 CFR 111 CGMP, NSF / NSF Certified for Sport, ISO</td>
+                      <td class="py-4 px-5">Supplier qualification, identity testing, allergen/cleaning controls</td>
+                      <td class="py-4 px-5">Tableting/capsule MOQ fit, COA release workflow &amp; label alignment</td>
+                    </tr>
+                    <tr class="hover:bg-slate-900/50">
+                      <td class="py-4 px-5 font-semibold text-white">Cosmetics</td>
+                      <td class="py-4 px-5">ISO 22716 GMP, US cosmetic safety &amp; MoCRA readiness</td>
+                      <td class="py-4 px-5">Emulsion/filling scale-up, bottle/pack compatibility, preservative checks</td>
+                      <td class="py-4 px-5">Quality Agreement, change control &amp; domestic co-pack audits</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           DEDICATED SECTION: PRODUCTION & PACKAGING LINES (#lines)
+           ========================================================= -->
+      <section id="lines" class="py-16 sm:py-24 border-t border-slate-800/70 bg-surface/55">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div class="max-w-3xl space-y-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-600/70">
+                San Diego, CA · Production &amp; Packaging Lines
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                Production &amp; Packaging Lines
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base">
+                Engineering layouts, equipment specifications, SOPs, preventive maintenance schedules, and IQ/OQ/PQ qualification—synced to the full-page animated blueprint layer.
+              </p>
+            </div>
+            <a href="#contact" data-check-topic="Production & Packaging Lines" class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors shrink-0">
+              Consult on Line Setup
+            </a>
+          </div>
+
+          <!-- Interactive Filter Tabs (syncs continuous background machinery tracks) -->
+          <div role="tablist" aria-label="Filter Production and Packaging Lines" class="flex flex-wrap gap-2.5">
+            <button type="button" role="tab" data-line-filter="all" aria-selected="true" class="line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-obsidian">
+              All Lines
+            </button>
+            <button type="button" role="tab" data-line-filter="tableting" aria-selected="false" class="line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Tableting
+            </button>
+            <button type="button" role="tab" data-line-filter="capsules" aria-selected="false" class="line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Capsules
+            </button>
+            <button type="button" role="tab" data-line-filter="bottles" aria-selected="false" class="line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Bottle Packaging
+            </button>
+            <button type="button" role="tab" data-line-filter="blister" aria-selected="false" class="line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400">
+              Blister Pack
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- 1. Tableting Line -->
+            <article data-line-category="tableting" class="line-card panel-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-teal-300">Line 01 · Solid Dose</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Tableting Line</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian border border-slate-700 text-slate-300">Rotary Press</span>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  V-blender/bin transfer, fluid-bed granulation, high-speed rotary compression, dust containment, metal detection, and checkweighing.
+                </p>
+                <div class="rounded-2xl bg-obsidian/95 border border-slate-800 p-3">
+                  <svg viewBox="0 0 540 54" class="w-full h-auto" role="img" aria-label="Tableting line schematic">
+                    <line x1="40" y1="27" x2="500" y2="27" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 4" />
+                    <g transform="translate(6,8)"><rect width="94" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="47" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">V-Blender</text></g>
+                    <g transform="translate(114,8)"><rect width="104" height="38" rx="7" fill="#12161d" stroke="#2dd4bf" /><text x="52" y="22" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="700">Rotary Press</text></g>
+                    <g transform="translate(232,8)"><rect width="94" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="47" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Deduster</text></g>
+                    <g transform="translate(340,8)"><rect width="96" height="38" rx="7" fill="#12161d" stroke="#94a3b8" /><text x="48" y="22" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">Metal Check</text></g>
+                    <g transform="translate(450,8)"><rect width="84" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="42" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Checkweigh</text></g>
+                  </svg>
+                </div>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Throughput / Focus:</strong> High-speed rotary compression, V-blender &amp; fluid-bed granulation</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Key Controls:</strong> Punch/die PM, weight/hardness IPC, metal check &amp; IQ/OQ/PQ</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><strong class="text-white">Primary Risk:</strong> Capping, lamination, cross-contamination &amp; tooling wear</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">21 CFR 211 / 111 aligned</span>
+                <button type="button" data-request-line="Tableting Line" class="request-line-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors">
+                  Request Line Scope
+                </button>
+              </div>
+            </article>
+
+            <!-- 2. Capsule Filling Line -->
+            <article data-line-category="capsules" class="line-card panel-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-300">Line 02 · Encapsulation</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Capsule Filling Line</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian border border-slate-700 text-slate-300">Gelatin &amp; HPMC</span>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Precision two-piece encapsulation with tamping-pin dosing, vacuum polishing, net-weight sorting, and band sealing.
+                </p>
+                <div class="rounded-2xl bg-obsidian/95 border border-slate-800 p-3">
+                  <svg viewBox="0 0 540 54" class="w-full h-auto" role="img" aria-label="Capsule filling line schematic">
+                    <line x1="45" y1="27" x2="495" y2="27" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 4" />
+                    <g transform="translate(8,8)"><rect width="126" height="38" rx="7" fill="#12161d" stroke="#2dd4bf" /><text x="63" y="22" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="700">Tamping Filler</text></g>
+                    <g transform="translate(148,8)"><rect width="118" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="59" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Polishing</text></g>
+                    <g transform="translate(280,8)"><rect width="122" height="38" rx="7" fill="#12161d" stroke="#94a3b8" /><text x="61" y="22" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">Weight Sort</text></g>
+                    <g transform="translate(416,8)"><rect width="116" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="58" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Band Sealing</text></g>
+                  </svg>
+                </div>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Throughput / Focus:</strong> Size 000–4 gelatin/HPMC filling &amp; polishing</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Key Controls:</strong> Dosing calibration, RH/temp logs &amp; cleaning validation</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><strong class="text-white">Primary Risk:</strong> Weight drift, shell splitting &amp; static powder build-up</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">Size 000–4 · Low-moisture ready</span>
+                <button type="button" data-request-line="Capsule Filling Line" class="request-line-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors">
+                  Request Line Scope
+                </button>
+              </div>
+            </article>
+
+            <!-- 3. Bottle Packaging Line -->
+            <article data-line-category="bottles" class="line-card panel-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-teal-300">Line 03 · Primary &amp; Retail</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Bottle Packaging Line</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian border border-slate-700 text-slate-300">HDPE / PET / Glass</span>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Unscrambler, slat/electronic counter, cottoner/desiccant inserter, torque capper, induction sealer, pressure-sensitive labeler, and case packer.
+                </p>
+                <div class="rounded-2xl bg-obsidian/95 border border-slate-800 p-3">
+                  <svg viewBox="0 0 540 54" class="w-full h-auto" role="img" aria-label="Bottle packaging line schematic">
+                    <line x1="36" y1="27" x2="504" y2="27" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 4" />
+                    <g transform="translate(6,8)"><rect width="82" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="41" y="22" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="600">Unscramble</text></g>
+                    <g transform="translate(96,8)"><rect width="82" height="38" rx="7" fill="#12161d" stroke="#2dd4bf" /><text x="41" y="22" text-anchor="middle" fill="#5eead4" font-size="8.5" font-weight="700">Counter</text></g>
+                    <g transform="translate(186,8)"><rect width="82" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="41" y="22" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="600">Cottoner</text></g>
+                    <g transform="translate(276,8)"><rect width="82" height="38" rx="7" fill="#12161d" stroke="#94a3b8" /><text x="41" y="22" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="600">Torque Cap</text></g>
+                    <g transform="translate(366,8)"><rect width="82" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="41" y="22" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="600">Induction</text></g>
+                    <g transform="translate(456,8)"><rect width="78" height="38" rx="7" fill="#12161d" stroke="#2dd4bf" /><text x="39" y="22" text-anchor="middle" fill="#5eead4" font-size="8.5" font-weight="700">Label &amp; Case</text></g>
+                  </svg>
+                </div>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Throughput / Focus:</strong> Counting, desiccant/cotton insert, capping &amp; labeling</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Key Controls:</strong> Induction seal integrity, closure torque &amp; vision OCR</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><strong class="text-white">Primary Risk:</strong> Miscounts, leaker seals &amp; retail label rejections</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">CRC &amp; tamper-evident ready</span>
+                <button type="button" data-request-line="Bottle Packaging Line" class="request-line-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors">
+                  Request Line Scope
+                </button>
+              </div>
+            </article>
+
+            <!-- 4. Blister Pack Line -->
+            <article data-line-category="blister" class="line-card panel-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-300">Line 04 · Unit-Dose Barrier</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Blister Pack Line</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-obsidian border border-slate-700 text-slate-300">Thermo / Alu-Alu</span>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Thermoform and cold-form web forming, heat-seal drum, vision inspection camera, leaflet insertion, cartoning, and case packing.
+                </p>
+                <div class="rounded-2xl bg-obsidian/95 border border-slate-800 p-3">
+                  <svg viewBox="0 0 540 54" class="w-full h-auto" role="img" aria-label="Blister pack line schematic">
+                    <line x1="40" y1="27" x2="500" y2="27" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 4" />
+                    <g transform="translate(6,8)"><rect width="98" height="38" rx="7" fill="#12161d" stroke="#2dd4bf" /><text x="49" y="22" text-anchor="middle" fill="#5eead4" font-size="9.5" font-weight="700">Web Former</text></g>
+                    <g transform="translate(116,8)"><rect width="94" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="47" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Seal Drum</text></g>
+                    <g transform="translate(222,8)"><rect width="94" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="47" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Vision Cam</text></g>
+                    <g transform="translate(328,8)"><rect width="106" height="38" rx="7" fill="#12161d" stroke="#94a3b8" /><text x="53" y="22" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">Cartoner</text></g>
+                    <g transform="translate(446,8)"><rect width="88" height="38" rx="7" fill="#12161d" stroke="#475569" /><text x="44" y="22" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="600">Case Pack</text></g>
+                  </svg>
+                </div>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Throughput / Focus:</strong> PVC/PVDC thermoform &amp; cold-form Alu-Alu unit dose</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><strong class="text-white">Key Controls:</strong> Heat-seal leak tests, vision cameras &amp; cartoner sync</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><strong class="text-white">Primary Risk:</strong> Web delamination, MVTR ingress &amp; leaflet mismatches</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">MVTR barrier &amp; IQ/OQ/PQ</span>
+                <button type="button" data-request-line="Blister Pack Line" class="request-line-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors">
+                  Request Line Scope
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           DEDICATED SECTION: PROCESS SCALE-UP & OPERATIONS (#scaleup)
+           ========================================================= -->
+      <section id="scaleup" class="py-16 sm:py-24 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+            <div class="max-w-3xl space-y-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-600/70">
+                Dedicated Practice · #scaleup
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                Process Scale-Up &amp; Operations
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base">
+                Engineering support for San Diego and US facilities transitioning formulas from benchtop to pilot and commercial runs—protecting yield, compliance, and shift throughput.
+              </p>
+            </div>
+            <a href="#contact" data-check-topic="Process Scale-Up & Operations" class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-teal-400 text-obsidian hover:bg-teal-300 transition-colors shrink-0">
+              Request Scale-Up Support
+            </a>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="panel-card rounded-2xl p-5">
+              <div class="text-xs font-bold text-teal-300">01 · Tech Transfer</div>
+              <h3 class="text-base font-bold text-white mt-1.5">Lab-to-Line Transfer</h3>
+              <p class="text-xs text-slate-400 mt-1.5">CPP/CQA mapping, shear/thermal profiles, and engineering runs.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-5">
+              <div class="text-xs font-bold text-slate-300">02 · SOP Alignment</div>
+              <h3 class="text-base font-bold text-white mt-1.5">Floor-Ready SOPs</h3>
+              <p class="text-xs text-slate-400 mt-1.5">Synchronizing written procedures with actual operator workflows.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-5">
+              <div class="text-xs font-bold text-teal-300">03 · Maintenance</div>
+              <h3 class="text-base font-bold text-white mt-1.5">PM &amp; Calibration</h3>
+              <p class="text-xs text-slate-400 mt-1.5">Preventive maintenance plans, critical spares, and metrology logs.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-5">
+              <div class="text-xs font-bold text-slate-300">04 · Validations</div>
+              <h3 class="text-base font-bold text-white mt-1.5">IQ/OQ/PQ Qualification</h3>
+              <p class="text-xs text-slate-400 mt-1.5">Equipment, process, and cleaning validation execution packages.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-5">
+              <div class="text-xs font-bold text-teal-300">05 · Batch Records</div>
+              <h3 class="text-base font-bold text-white mt-1.5">MBR &amp; Yield Control</h3>
+              <p class="text-xs text-slate-400 mt-1.5">Master batch records, reconciliation rules, and release readiness.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           DEDICATED SECTION: US CONTRACT MANUFACTURING / CDMO (#cdmo)
+           ========================================================= -->
+      <section id="cdmo" class="py-16 sm:py-24 border-t border-slate-800/70 bg-surface/55">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+            <div class="max-w-3xl space-y-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-600/70">
+                Dedicated Practice · #cdmo
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                US Contract Manufacturing &amp; CDMO Sourcing
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base">
+                Structured sourcing, RFP evaluation, and technical qualification of contract manufacturers strictly within the United States—anchored in California and nationwide US hubs.
+              </p>
+            </div>
+            <a href="#contact" data-check-topic="US CDMO Sourcing" class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors shrink-0">
+              Source a US CDMO
+            </a>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="panel-card rounded-2xl p-6">
+              <div class="text-xs font-bold text-teal-300">Step 01</div>
+              <h3 class="text-lg font-bold text-white mt-2">Technical RFP</h3>
+              <p class="text-sm text-slate-300 mt-2">Side-by-side US partner comparisons covering MOQs, lines, lead times, and landed cost.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-6">
+              <div class="text-xs font-bold text-slate-300">Step 02</div>
+              <h3 class="text-lg font-bold text-white mt-2">Scope Verification</h3>
+              <p class="text-sm text-slate-300 mt-2">Confirming active FDA registrations, ISO/NSF certifications, and inspection records.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-6">
+              <div class="text-xs font-bold text-teal-300">Step 03</div>
+              <h3 class="text-lg font-bold text-white mt-2">On-Site &amp; Virtual Audits</h3>
+              <p class="text-sm text-slate-300 mt-2">Quality assessments reviewing QMS maturity, lab controls, CAPA closure, and traceability.</p>
+            </div>
+            <div class="panel-card rounded-2xl p-6">
+              <div class="text-xs font-bold text-slate-300">Step 04</div>
+              <h3 class="text-lg font-bold text-white mt-2">US Tech Transfer</h3>
+              <p class="text-sm text-slate-300 mt-2">Quality Agreements, specification alignment, pilot runs, and release governance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           DEDICATED SECTION: COMPLIMENTARY INITIAL CONSULTATION (#consultation)
+           ========================================================= -->
+      <section id="consultation" class="py-16 sm:py-24 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="panel-card rounded-3xl p-7 sm:p-10 lg:p-12 border border-slate-600/70 shadow-orbital space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-slate-800 pb-6">
+              <div class="space-y-2.5 max-w-3xl">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-400/30">
+                  Complimentary Initial Consultation · #consultation
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+                  Diagnose bottlenecks first with a 4-phase roadmap
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300">
+                  Every engagement can start with a complimentary initial consultation to evaluate your regulatory gaps, line constraints, formulation needs, or US CDMO sourcing goals.
+                </p>
+              </div>
+              <a href="#contact" data-check-topic="Initial Consultation" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold bg-teal-400 text-obsidian hover:bg-teal-300 transition-colors shrink-0">
+                Schedule First Consult
+              </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800 p-5">
+                <div class="text-xs font-bold text-teal-300">Phase 1 · Diagnose</div>
+                <h3 class="text-base font-bold text-white mt-1.5">Initial Consultation</h3>
+                <p class="text-xs text-slate-400 mt-1.5">Review observations, specs, batch issues, or CDMO gaps to isolate root bottlenecks.</p>
+              </div>
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800 p-5">
+                <div class="text-xs font-bold text-slate-300">Phase 2 · Architect</div>
+                <h3 class="text-base font-bold text-white mt-1.5">Scope &amp; Remediation Plan</h3>
+                <p class="text-xs text-slate-400 mt-1.5">Prioritize FDA/ISO/NSF actions, QMS/SOP updates, line specs, or RFP criteria.</p>
+              </div>
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800 p-5">
+                <div class="text-xs font-bold text-teal-300">Phase 3 · Qualify</div>
+                <h3 class="text-base font-bold text-white mt-1.5">Execute &amp; Validate</h3>
+                <p class="text-xs text-slate-400 mt-1.5">Run scale-up trials, PM/calibration programs, CDMO audits, and IQ/OQ/PQ protocols.</p>
+              </div>
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800 p-5">
+                <div class="text-xs font-bold text-slate-300">Phase 4 · Sustain</div>
+                <h3 class="text-base font-bold text-white mt-1.5">Audit-Ready Operations</h3>
+                <p class="text-xs text-slate-400 mt-1.5">Lock in batch release discipline, CAPA governance, and ongoing US scale.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           LINKEDIN LAUNCH CARD (#linkedin)
+           ========================================================= -->
+      <section id="linkedin" class="py-14 sm:py-20 border-t border-slate-800/70 bg-surface/55">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="panel-card rounded-3xl p-6 sm:p-8 border border-slate-700/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-widest text-teal-300">LinkedIn Launch Post · #linkedin</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Ready-to-share US campaign copy</h2>
+              </div>
+              <button type="button" id="copy-linkedin-btn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-obsidian hover:bg-slate-200 transition-colors">
+                Copy LinkedIn Post
+              </button>
+            </div>
+            <p id="linkedin-post-text" class="rounded-2xl bg-obsidian/90 border border-slate-800 p-5 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">Launching or scaling an OTC product, dietary supplement, or cosmetic line in California gets expensive fast when compliance, operations, and manufacturing are treated in silos.
+
+At BioPackLab (San Diego, CA), we support US teams with:
+• FDA, ISO &amp; NSF readiness
+• Formulation &amp; QMS / SOP buildouts
+• Tableting, capsule filling, bottle &amp; blister packaging line readiness
+• Preventive maintenance &amp; validation programs (IQ/OQ/PQ)
+• Process scale-up &amp; operations support
+• US contract manufacturer (CDMO) sourcing &amp; vetting
+
+Every engagement can start with a complimentary initial consultation to diagnose the real bottleneck and map a practical fix. DM me or visit our site to send a message.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           DIRECT MESSAGING & CONTACT FORM (#contact)
+           ========================================================= -->
+      <section id="contact" class="py-16 sm:py-24 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl space-y-3 mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-teal-300">Direct Contact</p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+              Send a message to start your consultation
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Select your topics, preferred contact channel, and project details. Generate and copy a structured recap immediately after submitting.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 space-y-5">
+              <div class="panel-card rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-teal-300">San Diego Office</div>
+                <div class="space-y-3 text-sm text-slate-200">
+                  <div class="rounded-xl bg-obsidian/90 border border-slate-800 p-4">
+                    <div class="text-xs text-slate-400">Location</div>
+                    <div class="font-semibold text-white mt-0.5">San Diego, California · United States</div>
+                  </div>
+                  <div class="rounded-xl bg-obsidian/90 border border-slate-800 p-4">
+                    <div class="text-xs text-slate-400">Email</div>
+                    <div class="font-semibold text-white mt-0.5">contact@biopacklab.com</div>
+                  </div>
+                  <div class="rounded-xl bg-obsidian/90 border border-slate-800 p-4">
+                    <div class="text-xs text-slate-400">Service Footprint</div>
+                    <div class="font-semibold text-white mt-0.5">Southern California &amp; Nationwide US</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8">
+              <div class="panel-card rounded-3xl p-6 sm:p-10 shadow-orbital">
+                <form id="contact-form" class="space-y-5" novalidate>
+                  <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Full Name *</label>
+                      <input id="name" name="name" type="text" required placeholder="Alex Morgan — Director of Quality" class="w-full rounded-xl bg-obsidian/90 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400" />
+                    </div>
+                    <div>
+                      <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Work Email *</label>
+                      <input id="email" name="email" type="email" required placeholder="alex@company.com" class="w-full rounded-xl bg-obsidian/90 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400" />
+                    </div>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="company" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Company (US / CA)</label>
+                      <input id="company" name="company" type="text" placeholder="Brand or manufacturing entity" class="w-full rounded-xl bg-obsidian/90 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400" />
+                    </div>
+                    <div>
+                      <label for="channel" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Preferred Contact Channel</label>
+                      <select id="channel" name="channel" class="w-full rounded-xl bg-obsidian/90 border border-slate-700 px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-400">
+                        <option value="Video Call (Initial Consultation)">Video Call (Initial Consultation)</option>
+                        <option value="Email">Email</option>
+                        <option value="Phone Call (US)">Phone Call (US)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2.5">Topics Needed</span>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-100">
+                        <input type="checkbox" name="topics" value="Initial Consultation" checked class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>Initial Consultation</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-200">
+                        <input type="checkbox" name="topics" value="FDA/ISO/NSF Readiness" class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>FDA/ISO/NSF Readiness</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-200">
+                        <input type="checkbox" name="topics" value="Formulation & QMS/SOPs" class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>Formulation &amp; QMS/SOPs</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-200">
+                        <input type="checkbox" name="topics" value="Process Scale-Up & Operations" class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>Process Scale-Up &amp; Operations</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-200">
+                        <input type="checkbox" name="topics" value="Validations & Maintenance" class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>Validations &amp; Maintenance</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-200">
+                        <input type="checkbox" name="topics" value="US CDMO Sourcing" class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>US CDMO Sourcing</span>
+                      </label>
+                      <label class="flex items-center gap-2.5 rounded-xl bg-obsidian/85 border border-slate-700/80 px-3.5 py-2.5 cursor-pointer text-slate-100 sm:col-span-2 lg:col-span-3">
+                        <input type="checkbox" name="topics" value="Production & Packaging Lines" class="contact-topic rounded border-slate-600 bg-slate-900 text-teal-400" />
+                        <span>Production &amp; Packaging Lines (Tableting · Capsule Filling · Bottle Packaging · Blister Pack)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Project Details &amp; Bottlenecks *</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Share your product category (OTC, dietary supplements, cosmetics), line requirements, validation needs, or US CDMO criteria..." class="w-full rounded-xl bg-obsidian/90 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"></textarea>
+                  </div>
+
+                  <div id="form-feedback" class="hidden rounded-xl p-5 text-sm border space-y-3" role="status" aria-live="polite"></div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                    <p class="text-xs text-slate-400">Response within 1 US business day · Mutual NDA available before dossier review · San Diego, CA.</p>
+                    <button type="submit" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl text-sm font-semibold bg-teal-400 text-obsidian hover:bg-teal-300 transition-colors">
+                      Submit Inquiry &amp; Generate Recap
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="border-t border-slate-800 bg-obsidian py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(-26 32 32)" stroke="#e2e8f0" stroke-opacity="0.65" stroke-width="1.5" />
+            <path d="M21 15H36.8C42.3 15 46 18.2 46 23.1C46 26.6 43.8 29.2 40.5 30.3C44.7 31.4 47.4 34.4 47.4 39.1C47.4 44.8 43 49 36.2 49H21V42.4H35.3C38.5 42.4 40.4 40.7 40.4 38.2C40.4 35.6 38.4 34 34.8 34H21V28.3H34.5C37.5 28.3 39.3 26.8 39.3 24.3C39.3 21.9 37.5 20.6 34.4 20.6H21V15Z" fill="#f8fafc" />
+            <circle cx="53" cy="19" r="2.5" fill="#2dd4bf" />
+          </svg>
+          <div>
+            <div class="text-sm font-bold text-white">BioPackLab · San Diego, CA, USA</div>
+            <p class="text-xs text-slate-400">FDA · ISO · NSF Readiness · Tableting · Capsules · Bottles · Blisters · US CDMO Sourcing</p>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500">
+          © <span id="copyright-year"></span> BioPackLab (San Diego, CA, USA). All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE SCRIPT + FULL-PAGE MACHINERY CANVAS ENGINE
+       ========================================================= -->
+  <script>
+    (function () {
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const isMobileViewport = () => window.innerWidth < 768;
+
+      // -------------------------------------------------------
+      // 1. FULL-PAGE CONTINUOUS PRODUCTION-LINE CANVAS ENGINE
+      // -------------------------------------------------------
+      const canvas = document.getElementById('bg-line-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const railFill = document.getElementById('bg-rail-fill');
+
+      let activeLineFilter = 'all';
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+      let scrollY = window.scrollY || 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, viewH);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(viewW * dpr);
+        canvas.height = Math.floor(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function updateScrollMetrics() {
+        scrollY = window.scrollY || window.pageYOffset || 0;
+        const maxScroll = Math.max(docHeight - viewH, 1);
+        const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+        if (railFill) {
+          railFill.style.setProperty('--scroll-pct', pct.toFixed(2) + '%');
+        }
+      }
+
+      function drawGear(cx, cy, outerR, innerR, teeth, angle, strokeColor) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        const step = (Math.PI * 2) / teeth;
+        for (let i = 0; i < teeth; i++) {
+          const a0 = i * step;
+          const a1 = a0 + step * 0.25;
+          const a2 = a0 + step * 0.5;
+          const a3 = a0 + step * 0.75;
+          const x0 = Math.cos(a0) * innerR, y0 = Math.sin(a0) * innerR;
+          const x1 = Math.cos(a1) * outerR, y1 = Math.sin(a1) * outerR;
+          const x2 = Math.cos(a2) * outerR, y2 = Math.sin(a2) * outerR;
+          const x3 = Math.cos(a3) * innerR, y3 = Math.sin(a3) * innerR;
+          if (i === 0) ctx.moveTo(x0, y0);
+          else ctx.lineTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.lineTo(x3, y3);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, innerR * 0.45, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawGauge(cx, cy, r, angle, strokeColor) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(angle) * (r * 0.78), Math.sin(angle) * (r * 0.78));
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawVBlender(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(t * 1.1) * 0.35);
+        ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(-18, -16);
+        ctx.lineTo(0, 12);
+        ctx.lineTo(18, -16);
+        ctx.arc(-9, -16, 9, 0, Math.PI, true);
+        ctx.arc(9, -16, 9, 0, Math.PI, true);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFluidBed(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-16, -24, 32, 34);
+        // Fluidized bed pulses
+        for (let i = 0; i < 4; i++) {
+          const py = -4 - ((t * 18 + i * 6) % 18);
+          ctx.beginPath();
+          ctx.arc(-6 + i * 4, py, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(94, 234, 212, ${alpha * 0.9})`;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawRotaryPress(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+        ctx.lineWidth = 1.3;
+        ctx.strokeRect(-24, -22, 48, 30);
+        drawGear(0, -7, 13, 10, 8, t * 2.4, `rgba(248, 250, 252, ${alpha})`);
+        ctx.restore();
+      }
+
+      function drawDetector(x, y, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(203, 213, 225, ${alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-14, -24, 28, 32);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${alpha * 0.85})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.lineTo(0, 8);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCapsuleFiller(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-22, -26, 44, 18);
+        const pinOffset = Math.sin(t * 4.2) * 5;
+        for (let i = -1; i <= 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * 9, -8);
+          ctx.lineTo(i * 9, 4 + pinOffset);
+          ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawUnscrambler(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        drawGear(0, -6, 22, 17, 12, t * 1.4, `rgba(226, 232, 240, ${alpha})`);
+        ctx.restore();
+      }
+
+      function drawTorqueCapper(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+        ctx.strokeRect(-16, -28, 32, 16);
+        drawGear(0, -8, 10, 7, 6, -t * 3.1, `rgba(248, 250, 252, ${alpha})`);
+        ctx.restore();
+      }
+
+      function drawVisionCamera(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+        ctx.strokeRect(-15, -30, 30, 16);
+        const pulse = 0.35 + 0.35 * Math.sin(t * 5);
+        ctx.strokeStyle = `rgba(45, 212, 191, ${alpha * pulse * 2})`;
+        ctx.beginPath();
+        ctx.moveTo(-8, -14);
+        ctx.lineTo(0, 8);
+        ctx.lineTo(8, -14);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCartoner(x, y, t, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(203, 213, 225, ${alpha})`;
+        ctx.strokeRect(-26, -22, 52, 30);
+        drawGear(-14, 12, 8, 5, 6, t * 2.2, `rgba(45, 212, 191, ${alpha})`);
+        drawGear(14, 12, 8, 5, 6, -t * 2.2, `rgba(226, 232, 240, ${alpha})`);
+        ctx.restore();
+      }
+
+      // Define continuous tracks repeated down the entire document height
+      const trackDefs = [
+        { key: 'tableting', label: 'LINE 01 · TABLETING & ROTARY COMPRESSION', accent: 'teal' },
+        { key: 'capsules',  label: 'LINE 02 · TWO-PIECE CAPSULE ENCAPSULATION', accent: 'silver' },
+        { key: 'bottles',   label: 'LINE 03 · BOTTLE PACKAGING & INDUCTION SEAL', accent: 'teal' },
+        { key: 'blister',   label: 'LINE 04 · BLISTER PACK & CARTONER / CASE PACK', accent: 'silver' },
+      ];
+
+      function drawItem(key, x, y, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (key === 'tableting') {
+          ctx.beginPath();
+          ctx.ellipse(0, -10, 12, 5.5, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 232, 240, ${alpha * 0.45})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+          ctx.stroke();
+        } else if (key === 'capsules') {
+          ctx.strokeStyle = `rgba(248, 250, 252, ${alpha})`;
+          ctx.strokeRect(-13, -16, 26, 11);
+          ctx.beginPath();
+          ctx.moveTo(2, -16);
+          ctx.lineTo(2, -5);
+          ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+          ctx.stroke();
+        } else if (key === 'bottles') {
+          ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+          ctx.strokeRect(-9, -24, 18, 24);
+          ctx.fillStyle = `rgba(45, 212, 191, ${alpha * 0.45})`;
+          ctx.fillRect(-5, -29, 10, 5);
+        } else {
+          ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+          ctx.strokeRect(-24, -20, 48, 15);
+          ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+          for (let c = -14; c <= 14; c += 14) {
+            ctx.beginPath();
+            ctx.arc(c, -12.5, 4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      let animTime = 0;
+      let lastFrame = performance.now();
+
+      function renderBackground(now) {
+        if (!ctx || !canvas) return;
+        const dt = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+        if (!prefersReducedMotion) animTime += dt;
+
+        ctx.clearRect(0, 0, viewW, viewH);
+
+        // Continuous vertical blueprint bus rails along left/right margins
+        const leftBusX = Math.max(24, viewW * 0.045);
+        const rightBusX = Math.min(viewW - 24, viewW * 0.955);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+        ctx.setLineDash([6, 10]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(leftBusX, 0);
+        ctx.lineTo(leftBusX, viewH);
+        ctx.moveTo(rightBusX, 0);
+        ctx.lineTo(rightBusX, viewH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Spacing between horizontal conveyor tracks down the full document
+        const mobile = isMobileViewport();
+        const bandGap = mobile ? 360 : 250;
+        const totalBands = Math.ceil(docHeight / bandGap) + 2;
+        const firstBand = Math.max(0, Math.floor(scrollY / bandGap) - 1);
+        const lastBand = Math.min(totalBands, firstBand + Math.ceil(viewH / bandGap) + 3);
+
+        for (let b = firstBand; b <= lastBand; b++) {
+          const def = trackDefs[b % trackDefs.length];
+          const docY = b * bandGap + 150;
+          const y = docY - scrollY * 0.68; // smooth scroll-linked parallax across full page
+          if (y < -80 || y > viewH + 80) continue;
+
+          const isMatch = activeLineFilter === 'all' || activeLineFilter === def.key;
+          const alpha = isMatch ? (mobile ? 0.45 : 0.78) : 0.16;
+          const railStroke = def.accent === 'teal'
+            ? `rgba(45, 212, 191, ${alpha * 0.52})`
+            : `rgba(203, 213, 225, ${alpha * 0.44})`;
+
+          // Track header label
+          ctx.font = '600 10px Inter, system-ui, sans-serif';
+          ctx.fillStyle = def.accent === 'teal'
+            ? `rgba(94, 234, 212, ${alpha * 0.72})`
+            : `rgba(203, 213, 225, ${alpha * 0.62})`;
+          ctx.fillText(def.label, leftBusX + 18, y - 34);
+
+          // Dual conveyor belt rails
+          ctx.strokeStyle = railStroke;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(viewW, y);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.setLineDash([14, 12]);
+          ctx.lineDashOffset = -(animTime * 44) % 26;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${alpha * 0.38})`;
+          ctx.beginPath();
+          ctx.moveTo(0, y + 12);
+          ctx.lineTo(viewW, y + 12);
+          ctx.stroke();
+          ctx.restore();
+
+          // Machinery stations along the track (simplified density on mobile for smooth scrolling)
+          const stations = mobile ? 2 : 5;
+          for (let s = 0; s < stations; s++) {
+            const sx = ((s + 0.5) / stations) * viewW;
+            const kind = (b + s) % 9;
+            if (kind === 0) drawVBlender(sx, y - 8, animTime + b, alpha);
+            else if (kind === 1) drawFluidBed(sx, y - 4, animTime + s, alpha);
+            else if (kind === 2) drawRotaryPress(sx, y - 4, animTime + b, alpha);
+            else if (kind === 3) drawDetector(sx, y - 4, alpha);
+            else if (kind === 4) drawCapsuleFiller(sx, y - 4, animTime + s, alpha);
+            else if (kind === 5) drawUnscrambler(sx, y - 4, animTime + b, alpha);
+            else if (kind === 6) drawTorqueCapper(sx, y - 4, animTime + s, alpha);
+            else if (kind === 7) drawVisionCamera(sx, y - 4, animTime + b, alpha);
+            else drawCartoner(sx, y - 4, animTime + s, alpha);
+
+            if (!mobile) {
+              drawGauge(sx + 38, y + 26, 7.5, animTime * 0.9 + s, `rgba(148, 163, 184, ${alpha * 0.52})`);
+              drawGear(sx - 36, y + 28, 9, 6.5, 7, (s % 2 === 0 ? 1 : -1) * animTime * 1.6, `rgba(203, 213, 225, ${alpha * 0.42})`);
+            }
+          }
+
+          // Flowing product items across the entire viewport width
+          const count = mobile ? 3 : 6;
+          const speed = 60 + (b % 4) * 12;
+          for (let i = 0; i < count; i++) {
+            const span = viewW + 160;
+            const ix = ((animTime * speed + (i / count) * span) % span) - 80;
+            drawItem(def.key, ix, y, alpha);
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          window.requestAnimationFrame(renderBackground);
+        }
+      }
+
+      resizeCanvas();
+      updateScrollMetrics();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        updateScrollMetrics();
+        if (prefersReducedMotion) renderBackground(performance.now());
+      });
+      window.addEventListener('scroll', () => {
+        updateScrollMetrics();
+        if (prefersReducedMotion) renderBackground(performance.now());
+      }, { passive: true });
+      window.requestAnimationFrame(renderBackground);
+
+      // -------------------------------------------------------
+      // 2. MOBILE NAVIGATION TOGGLE
+      // -------------------------------------------------------
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenu.classList.toggle('hidden', expanded);
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+        });
+        mobileMenu.querySelectorAll('a').forEach((anchor) => {
+          anchor.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // -------------------------------------------------------
+      // 3. INTERACTIVE SERVICES TABS
+      // -------------------------------------------------------
+      const tabContent = {
+        regulatory: {
+          tag: 'FDA · ISO · NSF Readiness',
+          title: 'Regulatory & Certifications Consulting',
+          summary: 'End-to-end compliance support for US OTC drugs, dietary supplements, and cosmetics—focused on inspection readiness, gap remediation, and documentation rigor.',
+          points: [
+            'FDA OTC monograph alignment, dietary supplement CGMP (21 CFR 111), and response support.',
+            'ISO 9001 and ISO 22716 cosmetic GMP implementation and internal audit programs.',
+            'NSF certification preparation, raw material traceability, and CAPA closure.'
+          ],
+          deliverables: ['Gap assessment & roadmap', 'Audit-ready QMS documentation', 'Mock inspection & CAPA coaching']
+        },
+        formulation: {
+          tag: 'R&D & Quality Governance',
+          title: 'Formulation & QMS / SOP Buildouts',
+          summary: 'Practical formulation engineering paired with structured Quality Management Systems and floor-ready Standard Operating Procedures.',
+          points: [
+            'OTC, supplement, and cosmetic formula development and stability planning.',
+            'QMS architecture covering change control, deviations, CAPA, and supplier qualification.',
+            'Controlled SOPs, master batch records, and role-based operator training matrices.'
+          ],
+          deliverables: ['Master formula & spec sheets', 'QMS & SOP library', 'Training & deviation workflows']
+        },
+        scaleup: {
+          tag: 'San Diego & US Manufacturing',
+          title: 'Process Scale-Up & Operations',
+          summary: 'Bridging benchtop R&D and high-reliability US commercial production through disciplined engineering, maintenance, and IQ/OQ/PQ qualification.',
+          points: [
+            'Batch scaling across tableting, capsule filling, bottle packaging, and blister lines.',
+            'Technology transfer packages, CPP/CQA mapping, and engineering runs.',
+            'Preventive maintenance schedules, calibration logs, OEE tracking, and release readiness.'
+          ],
+          deliverables: ['Scale-up & tech transfer plan', 'IQ/OQ/PQ execution packages', 'PM & calibration schedules']
+        },
+        cdmo: {
+          tag: 'US Domestic Sourcing',
+          title: 'US Contract Manufacturing (CDMO Sourcing)',
+          summary: 'Identifying, vetting, and qualifying domestic contract manufacturers across California and the United States.',
+          points: [
+            'Shortlisting US CDMOs by dosage form, MOQs, packaging capabilities, and lead times.',
+            'Technical RFP management, cost comparison, and FDA/ISO/NSF scope verification.',
+            'On-site and virtual quality audits plus Quality Agreement and tech transfer support.'
+          ],
+          deliverables: ['US CDMO RFP matrix', 'Facility audit report', 'Quality Agreement checklist']
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll('.service-tab'));
+      const panel = document.getElementById('service-tabpanel');
+
+      function renderTab(key) {
+        const item = tabContent[key] || tabContent.regulatory;
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === key;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'service-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-obsidian'
+            : 'service-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400';
+        });
+
+        if (!panel) return;
+        panel.classList.remove('tab-fade');
+        void panel.offsetWidth;
+        panel.classList.add('tab-fade');
+
+        panel.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-teal-300 border border-slate-600/70">${item.tag}</span>
+              <h3 class="text-2xl font-bold text-white">${item.title}</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${item.summary}</p>
+              <ul class="space-y-2.5 pt-1 text-sm text-slate-200">
+                ${item.points.map((p) => `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0"></span><span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl bg-obsidian/90 border border-slate-800 p-6 space-y-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">Core Deliverables</div>
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                ${item.deliverables.map((d) => `<li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">✓</span><span>${d}</span></li>`).join('')}
+              </ul>
+              <a href="#contact" class="mt-4 inline-flex w-full items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-white hover:text-obsidian text-white transition-colors">
+                Discuss This Capability
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => renderTab(btn.dataset.tab));
+      });
+      renderTab('regulatory');
+
+      // -------------------------------------------------------
+      // 4. #LINES FILTER TABS (SYNCED TO BACKGROUND MACHINERY)
+      // -------------------------------------------------------
+      const lineFilterBtns = Array.from(document.querySelectorAll('.line-filter-btn'));
+      const lineCards = Array.from(document.querySelectorAll('.line-card'));
+      if (lineFilterBtns.length && lineCards.length) {
+        lineFilterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.dataset.lineFilter || 'all';
+            activeLineFilter = filter;
+            lineFilterBtns.forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-selected', String(active));
+              b.className = active
+                ? 'line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-obsidian'
+                : 'line-filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-panel text-slate-300 border border-slate-700/80 hover:border-slate-400';
+            });
+
+            lineCards.forEach((card) => {
+              const cat = card.getAttribute('data-line-category');
+              const show = filter === 'all' || cat === filter;
+              card.classList.toggle('hidden', !show);
+              if (show) {
+                card.classList.remove('tab-fade');
+                void card.offsetWidth;
+                card.classList.add('tab-fade');
+              }
+            });
+
+            if (prefersReducedMotion) renderBackground(performance.now());
+          });
+        });
+      }
+
+      // -------------------------------------------------------
+      // 5. CONTACT PREFILL, LINKEDIN COPY & FORM RECAP
+      // -------------------------------------------------------
+      function prefillContact(topicValue, lineName) {
+        if (topicValue) {
+          document.querySelectorAll('.contact-topic').forEach((cb) => {
+            if (cb.value === topicValue) cb.checked = true;
+          });
+        }
+        const msgEl = document.getElementById('message');
+        if (lineName && msgEl) {
+          const lineSentence = `Requesting scope for: ${lineName}.`;
+          if (!msgEl.value.includes(lineSentence)) {
+            msgEl.value = msgEl.value ? `${msgEl.value}\n${lineSentence}` : lineSentence;
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-check-topic]').forEach((link) => {
+        link.addEventListener('click', () => {
+          prefillContact(link.getAttribute('data-check-topic'), null);
+        });
+      });
+
+      document.querySelectorAll('.quick-challenge-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-quick-challenge');
+          if (mode === 'lines') {
+            document.getElementById('lines')?.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          if (mode === 'scaleup') {
+            renderTab('scaleup');
+            document.getElementById('scaleup')?.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          if (mode === 'cdmo') {
+            renderTab('cdmo');
+            document.getElementById('cdmo')?.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          renderTab('regulatory');
+          document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.request-line-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lineName = btn.getAttribute('data-request-line') || 'Production Line';
+          prefillContact('Production & Packaging Lines', lineName);
+          const contactSec = document.getElementById('contact');
+          if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const linkedinBtn = document.getElementById('copy-linkedin-btn');
+      const linkedinTextEl = document.getElementById('linkedin-post-text');
+      if (linkedinBtn && linkedinTextEl) {
+        linkedinBtn.addEventListener('click', () => {
+          const baseText = (linkedinTextEl.textContent || '').trim();
+          const href = window.location.href || '';
+          const payload = href.startsWith('http://') || href.startsWith('https://')
+            ? `${baseText}\n${href}`
+            : baseText;
+
+          const helper = document.createElement('textarea');
+          helper.value = payload;
+          document.body.appendChild(helper);
+          helper.select();
+          try {
+            document.execCommand('copy');
+            linkedinBtn.textContent = 'Copied!';
+          } catch (_e) {
+            linkedinBtn.textContent = 'Select manually';
+          }
+          document.body.removeChild(helper);
+
+          window.setTimeout(() => {
+            linkedinBtn.textContent = 'Copy LinkedIn Post';
+          }, 2200);
+        });
+      }
+
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+
+      if (form && feedback) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const name = (document.getElementById('name')?.value || '').trim();
+          const email = (document.getElementById('email')?.value || '').trim();
+          const company = (document.getElementById('company')?.value || '').trim() || 'Not specified';
+          const channel = document.getElementById('channel')?.value || 'Email';
+          const message = (document.getElementById('message')?.value || '').trim();
+          const topics = Array.from(document.querySelectorAll('.contact-topic:checked')).map((el) => el.value);
+
+          if (!name || !email || !email.includes('@') || !message) {
+            feedback.className = 'rounded-xl p-4 text-sm border bg-rose-950/60 border-rose-500/40 text-rose-200';
+            feedback.textContent = 'Please provide your full name, a valid work email, and project details.';
+            feedback.classList.remove('hidden');
+            return;
+          }
+
+          const refCode = 'BPL-SD-' + Math.floor(10000 + Math.random() * 90000);
+          const topicSummary = topics.length ? topics.join(', ') : 'Initial Consultation';
+          const recap = [
+            `BioPackLab (San Diego, CA) — Inquiry ${refCode}`,
+            `Name: ${name}`,
+            `Company: ${company}`,
+            `Email: ${email}`,
+            `Preferred Channel: ${channel}`,
+            `Topics: ${topicSummary}`,
+            `Details: ${message}`
+          ].join('\n');
+
+          feedback.className = 'rounded-xl p-5 text-sm border bg-slate-900/90 border-teal-400/40 text-slate-100 space-y-3';
+          feedback.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-semibold text-white">Inquiry Recap Ready · ${refCode}</div>
+              <button type="button" id="copy-summary-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-400 text-obsidian hover:bg-teal-300 transition-colors">
+                Copy Summary
+              </button>
+            </div>
+            <p class="text-slate-300">
+              Thank you, <strong class="text-white">${name}</strong>. Expect a response within <strong class="text-white">1 US business day</strong> via <strong class="text-white">${channel}</strong> at <strong class="text-white">${email}</strong>. A <strong class="text-teal-300">mutual NDA</strong> can be executed before reviewing formulas, batch records, or CDMO RFPs.
+            </p>
+            <pre class="text-xs bg-obsidian border border-slate-800 rounded-lg p-3 overflow-x-auto text-slate-200 whitespace-pre-wrap">${recap}</pre>
+          `;
+          feedback.classList.remove('hidden');
+
+          const copyBtn = document.getElementById('copy-summary-btn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              const helper = document.createElement('textarea');
+              helper.value = recap;
+              document.body.appendChild(helper);
+              helper.select();
+              try {
+                document.execCommand('copy');
+                copyBtn.textContent = 'Copied!';
+              } catch (_e) {
+                copyBtn.textContent = 'Select manually';
+              }
+              document.body.removeChild(helper);
+            });
+          }
+
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
